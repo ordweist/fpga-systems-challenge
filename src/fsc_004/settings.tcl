@@ -1,9 +1,12 @@
 add_files {*}[glob -directory $fsc *.v]
 add_files -fileset constrs_1 -norecurse ${fsc}/constr_synth.xdc
+add_files -fileset utils_1 -norecurse ${fsc}/tcl_utils.tcl
 
 update_compile_order -fileset sources_1
 set_property STEPS.SYNTH_DESIGN.ARGS.FLATTEN_HIERARCHY none [get_runs synth_1]
 set_property STEPS.SYNTH_DESIGN.ARGS.NO_SRLEXTRACT true [get_runs synth_1]
+set_property STEPS.SYNTH_DESIGN.TCL.POST ${fsc}/tcl_utils.tcl [get_runs synth_1]
+
 set_property -name {STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS} \
                 -value {-mode out_of_context} \
                 -objects [get_runs synth_1]
