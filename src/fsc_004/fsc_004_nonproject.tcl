@@ -24,4 +24,6 @@ add_sync_ffs [ get_cells tmp_4_reg_srl5 ]
 puts "WNS = [get_property SLACK [get_timing_path -quiet]]"
 report_cdc
 
+write_checkpoint -force ${git_root}/dcps/fsc_004_postsynth.dcp
+
 # start_gui
